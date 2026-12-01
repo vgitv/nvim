@@ -8,8 +8,8 @@ vim.keymap.set("n", "<right>", '<cmd>echo "Use l to move right!"<CR>')
 
 -- Run an external script to build current file.
 vim.keymap.set("n", "<F4>", function()
-    vim.cmd "!xbuild %"
-end, { desc = "Build current file using external script" })
+    vim.cmd "!make"
+end, { desc = "Execute make command" })
 
 -- Set a mark, indent whole file and go back to the mark
 vim.keymap.set("n", "<F6>", "mzgg=G`zzz", { desc = "Indent all file" })

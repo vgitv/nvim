@@ -36,7 +36,7 @@ vim.opt.wildmode = { "longest:full", "full" }
 vim.opt.textwidth = 0
 
 -- set a 120 column border for good coding style
-vim.opt.colorcolumn = { 120 }
+vim.opt.colorcolumn = "120"
 
 -- dont wrap long lines
 vim.opt.wrap = false

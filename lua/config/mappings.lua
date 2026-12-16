@@ -73,5 +73,11 @@ vim.keymap.set("o", "in@", ":<c-u>normal! f@viW<cr>", { desc = "[I]n [N]ext emai
 vim.keymap.set("n", "<F3>", LintCurrentFile, { desc = "Lint current file" })
 vim.keymap.set("n", "<Leader>f", FormatCurrentFile, { desc = "Format current file" })
 
--- Disable highlight search. This do not change the hlsearch option value, will higlight on next search.
-vim.keymap.set("n", "<Esc>", ":silent nohlsearch<CR>", { desc = "Clear highlight search" })
+-- In normal mode, Esc does two things:
+-- 1. Disables highlight search. This do not change the hlsearch option value, will higlight on next search.
+-- 2. Clears multicursors by clearing the namespace.
+vim.keymap.set("n", "<Esc>", function()
+    vim.cmd "silent nohlsearch"
+    local mc_ns = vim.api.nvim_create_namespace "nvim.multicursor"
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear highlight search" })

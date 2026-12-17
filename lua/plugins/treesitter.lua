@@ -24,6 +24,7 @@ return {
                 "lua",
                 "python",
                 "bash",
+                "sh",
                 "markdown",
                 "yaml",
                 "groovy",
